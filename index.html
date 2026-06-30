@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cognifyz Level 1 Task 2</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(
+-45deg,
+#667eea,
+#764ba2,
+#ff758c,
+#ff7eb3
+);
+background-size:400% 400%;
+animation:gradientBG 10s ease infinite;
+padding:30px;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+width:1200px;
+max-width:100%;
+}
+
+.heading{
+text-align:center;
+color:white;
+margin-bottom:40px;
+}
+
+.heading h1{
+font-size:60px;
+font-weight:700;
+text-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+.heading p{
+font-size:18px;
+opacity:0.9;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,0.3);
+border-radius:25px;
+padding:30px;
+text-align:center;
+box-shadow:0 15px 35px rgba(0,0,0,0.2);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.icon{
+font-size:60px;
+margin-bottom:15px;
+}
+
+.card h2{
+color:white;
+margin-bottom:15px;
+}
+
+.card p{
+color:white;
+opacity:0.9;
+margin-bottom:20px;
+}
+
+.btn{
+padding:15px 30px;
+border:none;
+border-radius:50px;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+color:white;
+background:linear-gradient(135deg,#00c6ff,#0072ff);
+box-shadow:0 10px 25px rgba(0,114,255,0.4);
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+input{
+width:100%;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:15px;
+outline:none;
+font-size:16px;
+}
+
+.calc-btn{
+width:100%;
+background:linear-gradient(
+135deg,
+#ff416c,
+#ff4b2b
+);
+margin-top:10px;
+}
+
+.result{
+margin-top:20px;
+font-size:30px;
+font-weight:700;
+color:white;
+}
+
+.footer{
+text-align:center;
+margin-top:30px;
+color:white;
+font-size:18px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="heading">
+<h1>JavaScript Task 2</h1>
+<p>Button Color Change • Greeting Alert • Simple Calculator</p>
+</div>
+
+<div class="cards">
+
+<!-- CARD 1 -->
+<div class="card">
+<div class="icon">🎨</div>
+
+<h2>Color Change Button</h2>
+
+<p>Click the button and watch it change colors.</p>
+
+<button class="btn" id="colorBtn"
+onclick="changeColor()">
+Click Me
+</button>
+
+</div>
+
+<!-- CARD 2 -->
+<div class="card">
+<div class="icon">⏰</div>
+
+<h2>Greeting Alert</h2>
+
+<p>Get a greeting based on the current time.</p>
+
+<button class="btn"
+style="background:linear-gradient(135deg,#00f260,#0575e6)"
+onclick="showGreeting()">
+Show Greeting
+</button>
+
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+
+<div class="icon">🧮</div>
+
+<h2>Simple Calculator</h2>
+
+<input type="number"
+id="num1"
+placeholder="Enter First Number">
+
+<input type="number"
+id="num2"
+placeholder="Enter Second Number">
+
+<button class="btn calc-btn"
+onclick="addNumbers()">
+Add Numbers
+</button>
+
+<div id="result" class="result">0</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+✨ Cognifyz Technologies Internship - Level 1 Task 2 ✨
+</div>
+
+</div>
+
+<script>
+
+function changeColor(){
+
+const colors=[
+"#ff416c",
+"#7f00ff",
+"#00c6ff",
+"#00f260",
+"#ff9a00",
+"#ff0080"
+];
+
+let randomColor=
+colors[Math.floor(Math.random()*colors.length)];
+
+document.getElementById("colorBtn").style.background=randomColor;
+}
+
+function showGreeting(){
+
+let hour=new Date().getHours();
+let message="";
+
+if(hour<12){
+message="🌞 Good Morning!";
+}
+else if(hour<18){
+message="☀️ Good Afternoon!";
+}
+else{
+message="🌙 Good Evening!";
+}
+
+alert(message);
+}
+
+function addNumbers(){
+
+let num1=parseFloat(
+document.getElementById("num1").value
+)||0;
+
+let num2=parseFloat(
+document.getElementById("num2").value
+)||0;
+
+let result=num1+num2;
+
+document.getElementById("result").innerHTML=result;
+}
+
+</script>
+
+</body>
+</html>
